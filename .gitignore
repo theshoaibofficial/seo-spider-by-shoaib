@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+.secret_key
+.env
+.env.*
+*.log
+crawls/
+runs/
+brand/
+windows/cache/
+windows/build/
+mac/cache/
+mac/build/
+windows/*.zip
+mac/*.zip

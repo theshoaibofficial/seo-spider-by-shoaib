@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO Spider by Shoaib</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%234f46e5'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* SEO Spider by Shoaib palette: light by default, dark only from the toggle. Status colours validated for colour-blind separation. */
+:root{--bg:#f2f4fb;--panel:#ffffff;--panel2:#f7f8fd;--ink:#141a33;--mute:#5d6683;--line:#dde1ee;--line2:#eceff7;
+--accent:#4f46e5;--accent2:#7c3aed;--accent-ink:#ffffff;--accent-soft:#ecebfe;--sel:#e3e1fd;--hover:#f4f4ff;
+--issue:#dc2626;--warn:#ca8a04;--opp:#0284c7;--good:#16a34a;
+--issue-soft:#fee2e2;--warn-soft:#fef3c7;--opp-soft:#e0f2fe;--good-soft:#dcfce7;--note:#fff8e6;--note-line:#f5d68a;
+--bar:linear-gradient(115deg,#1e1b4b 0%,#3730a3 45%,#6d28d9 100%);--bar-ink:#ffffff;--bar-btn:rgba(255,255,255,.12);--bar-line:rgba(255,255,255,.22);
+--go:linear-gradient(135deg,#22c55e,#0ea371);--grad:linear-gradient(90deg,#4f46e5,#a855f7);
+--shadow:0 1px 2px rgba(20,26,51,.06),0 12px 32px -16px rgba(55,48,163,.35)}
+:root[data-theme="dark"]{--bg:#0c0f1f;--panel:#151a2e;--panel2:#1a2038;--ink:#e8ebf7;--mute:#9aa3bd;--line:#2a3150;--line2:#212842;
+--accent:#7c83f5;--accent2:#a78bfa;--accent-ink:#0c0f1f;--accent-soft:#252a5c;--sel:#2a2f66;--hover:#1e2442;
+--issue:#e2557c;--warn:#ad8a1c;--opp:#2f8fd6;--good:#22a34f;
+--issue-soft:#3a1d2b;--warn-soft:#352c14;--opp-soft:#132c45;--good-soft:#123222;--note:#2c2614;--note-line:#5c4e1f;
+--bar:linear-gradient(115deg,#0b0d1c 0%,#1e1b4b 55%,#3b1a75 100%);--bar-ink:#e8ebf7;--bar-btn:rgba(255,255,255,.08);--bar-line:rgba(255,255,255,.16);
+--shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px -16px rgba(0,0,0,.7)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:13px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:5px 11px;transition:border-color .15s,background .15s,box-shadow .15s,transform .1s}
+button:hover{border-color:var(--accent);color:var(--accent)}button:active{transform:translateY(1px)}
+button.pri{background:var(--grad);color:#fff;border-color:transparent;font-weight:600;box-shadow:0 4px 14px -6px rgba(79,70,229,.7)}button.pri:hover{color:#fff;filter:brightness(1.08)}
+button:disabled{opacity:.45;cursor:default}
+input[type=text],input[type=number],input[type=password],input[type=color],select,textarea{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--panel)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+textarea{width:100%;min-height:70px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+a{color:var(--opp)}
+/* top bar */
+#top{background:var(--bar);color:var(--bar-ink);display:flex;align-items:center;gap:5px;padding:9px 12px;flex-wrap:wrap;box-shadow:0 2px 12px -4px rgba(30,27,75,.5);position:relative;z-index:5}
+#top .logo{font:800 17px "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.2px;display:flex;align-items:center;gap:8px;margin-right:6px;white-space:nowrap}
+#top .logo small{font:500 11px Inter,sans-serif;opacity:.65;margin-left:2px}
+#top .logo svg{width:24px;height:24px;filter:drop-shadow(0 2px 6px rgba(168,85,247,.6))}
+#top input#url{flex:1;min-width:170px;background:var(--panel);color:var(--ink);border-color:transparent;padding:7px 12px;border-radius:9px}
+#top select{background:var(--panel);color:var(--ink);border-color:transparent;padding:6px 8px;border-radius:9px}
+#top button{background:var(--bar-btn);color:var(--bar-ink);border-color:var(--bar-line);padding:6px 9px}#top button:hover{background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.4)}
+#top button.pri{background:var(--go);border-color:transparent;color:#fff;font-weight:700;padding:6px 16px;box-shadow:0 4px 14px -4px rgba(34,197,94,.75)}#top button.pri:hover{filter:brightness(1.08)}
+.menu{position:relative}.menu>.dd{display:none;position:absolute;right:0;top:110%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow);z-index:50;min-width:250px;max-height:70vh;overflow:auto;padding:4px}
+.menu.open>.dd{display:block}.dd a{display:block;padding:6px 10px;border-radius:6px;color:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
+.dd a:hover{background:var(--accent-soft);color:var(--accent)}.dd .sep{border-top:1px solid var(--line2);margin:4px 0}.dd .lbl{font-size:11px;color:var(--mute);padding:6px 10px 2px;text-transform:uppercase;letter-spacing:.4px}
+#prog{display:flex;align-items:center;gap:10px;padding:5px 10px;background:var(--panel);border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+#bar{flex:0 0 220px;height:8px;background:var(--line2);border-radius:99px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .4s}
+#state{font-weight:700;color:var(--accent)}
+/* layout */
+#main{flex:1;display:flex;min-height:0}
+#left{flex:1;display:flex;flex-direction:column;min-width:0}
+#right{width:340px;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+#tabbar{display:flex;align-items:stretch;background:var(--panel);border-bottom:1px solid var(--line)}
+#tabs{flex:1;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:5px 6px 0}
+#tabs::-webkit-scrollbar,#ltabs::-webkit-scrollbar{display:none}#ltabs{scrollbar-width:none}
+.tscroll{flex:0 0 26px;border:0;border-radius:0;padding:0;font-size:18px;line-height:1;color:var(--accent);background:var(--panel);visibility:hidden}
+.tscroll.show{visibility:visible}.tscroll:hover{background:var(--accent-soft)}
+#tL{box-shadow:6px 0 8px -6px rgba(20,26,51,.25)}#tR{box-shadow:-6px 0 8px -6px rgba(20,26,51,.25)}
+#tabs button{border:0;border-radius:8px 8px 0 0;background:transparent;padding:7px 12px 8px;white-space:nowrap;color:var(--mute);font-weight:500}#tabs button:hover{background:var(--hover);color:var(--accent)}
+#tabs button.on{background:var(--accent-soft);font-weight:700;color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+#tabs button.dashtab{font-weight:700;color:var(--accent2)}
+#tabs button .n{font-size:10.5px;color:var(--mute);margin-left:5px;background:var(--line2);border-radius:99px;padding:1px 6px;font-weight:600}#tabs button.on .n{background:var(--accent);color:var(--accent-ink)}#tabs button .n:empty{display:none}
+#tools{display:flex;gap:6px;align-items:center;padding:6px 8px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#filter{max-width:340px}#q{width:200px}
+#issuebox{padding:7px 10px;background:var(--note);border-bottom:1px solid var(--line);font-size:12px;display:none}
+#split{flex:1;display:flex;flex-direction:column;min-height:0}
+#tablewrap{flex:1 1 55%;overflow:auto;background:var(--panel);min-height:80px}
+#drag{height:6px;background:var(--accent-soft);cursor:row-resize;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#lower{flex:1 1 45%;display:flex;flex-direction:column;min-height:80px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+th,td{border-bottom:1px solid var(--line2);border-right:1px solid var(--line2);padding:4px 8px;text-align:left;white-space:nowrap;max-width:460px;overflow:hidden;text-overflow:ellipsis;background:var(--panel)}
+th{position:sticky;top:0;background:var(--panel2);font-weight:700;cursor:pointer;user-select:none;z-index:2;font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.3px}th:hover{color:var(--accent)}
+th .ar{color:var(--mute);font-size:10px;margin-left:3px}
+/* pinned row number + Address column in the main grid */
+#grid td:nth-child(1),#grid th:nth-child(1){position:sticky;left:0;z-index:1;width:44px;min-width:44px}
+#grid td:nth-child(2),#grid th:nth-child(2){position:sticky;left:44px;z-index:1;box-shadow:2px 0 0 var(--line)}
+#grid th:nth-child(1),#grid th:nth-child(2){z-index:3}
+#grid tbody tr:nth-child(even) td{background:var(--panel2)}#grid tbody tr:hover td{background:var(--hover)}#grid tbody tr.sel td{background:var(--sel)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+td .s2{color:var(--good)}td .s3{color:var(--warn)}td .s4,td .s5,td .s0{color:var(--issue);font-weight:600}
+td .pill{display:inline-block;border-radius:99px;padding:0 8px;font-weight:600;font-size:12px}td .pill.s2{background:var(--good-soft)}td .pill.s3{background:var(--warn-soft)}
+td .pill.s4,td .pill.s5,td .pill.s0{background:var(--issue-soft)}
+.hbar .l .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.rowno{color:var(--mute);text-align:right}
+#more{padding:8px;text-align:center;color:var(--mute)}
+#ltabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--panel2)}
+#ltabs button{border:0;border-radius:0;background:transparent;padding:7px 14px;white-space:nowrap;font-size:12.5px;color:var(--mute)}
+#ltabs button.on{background:var(--panel);font-weight:700;color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}#ltabs button:hover{color:var(--accent)}
+#lsub{display:flex;gap:6px;padding:6px 10px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+#lsub button{border-radius:999px;padding:3px 11px;font-size:12px}
+#lsub button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+#lbody{flex:1;overflow:auto;padding:0}
+#lbody .pad{padding:10px}
+.kv td:first-child{color:var(--mute);width:220px}
+.empty{color:var(--mute);padding:16px}
+/* right panel */
+#rtabs{display:flex;border-bottom:1px solid var(--line);background:var(--panel2)}
+#rtabs button{flex:1;border:0;border-radius:0;background:transparent;padding:8px 4px;font-size:12px;color:var(--mute)}
+#rtabs button.on{background:var(--panel);font-weight:700;color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}#rtabs button:hover{color:var(--accent)}
+#rbody{flex:1;overflow:auto;padding:8px}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin:2px 0 8px}
+.chips button{border-radius:999px;padding:3px 10px;font-size:12px}
+.chips button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.iss{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:7px 8px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.iss:hover{background:var(--hover);border-color:var(--accent-soft)}
+.iss .nm{font-weight:500}.iss .ct{font-variant-numeric:tabular-nums;font-weight:600}
+.iss .meta{grid-column:1/3;font-size:11px;color:var(--mute)}
+.iss.compact .meta{display:none}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 6px;margin-right:5px}
+.t-Issue{background:var(--issue-soft);color:var(--issue)}.t-Warning{background:var(--warn-soft);color:var(--warn)}.t-Opportunity{background:var(--opp-soft);color:var(--opp)}.t-Unchecked{background:var(--line);color:var(--ink)}
+.p-High{color:var(--issue)}.p-Medium{color:var(--warn)}.p-Low{color:var(--mute)}
+.note{background:var(--note);border:1px solid var(--note-line);border-radius:8px;padding:8px;margin-bottom:8px;font-size:12px}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.sum{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:9px}
+.sum b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.sum span{font-size:11px;color:var(--mute)}
+.ov h4{margin:12px 0 4px;font-size:12px}.ov .row{display:flex;justify-content:space-between;padding:3px 6px;border-radius:5px;cursor:pointer}
+.ov .row:hover{background:var(--hover)}.ov .row .c{color:var(--mute);font-variant-numeric:tabular-nums}
+.hbar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12px}.hbar .l{width:130px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar .b{flex:1;height:10px;background:var(--line2);border-radius:99px;overflow:hidden}.hbar .b i{display:block;height:100%;background:var(--grad);border-radius:99px}
+.hbar .v{width:56px;text-align:right;font-variant-numeric:tabular-nums}
+.hbar.click{cursor:pointer;border-radius:6px;padding:2px 4px;margin:2px -4px}.hbar.click:hover{background:var(--hover)}
+/* dashboard */
+#dash{flex:1;overflow:auto;padding:18px 20px;display:none;background:radial-gradient(1200px 260px at 0 0,var(--accent-soft),transparent 70%),var(--bg)}
+#dash h2{font:800 22px "Plus Jakarta Sans",Inter,sans-serif;margin:0 0 2px}
+#dash .sub{color:var(--mute);margin-bottom:14px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--grad)}
+.card h3{font-size:12px;margin:0 0 12px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.hero{display:flex;gap:18px;align-items:center}
+.ring{width:132px;height:132px;flex:0 0 132px}
+.ring text{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.kpi{background:var(--panel2);border:1px solid var(--line2);border-left:4px solid var(--accent);border-radius:12px;padding:10px 12px}
+.kpi:has(b[style*="--issue"]){background:var(--issue-soft);border-left-color:var(--issue)}.kpi:has(b[style*="--warn"]){background:var(--warn-soft);border-left-color:var(--warn)}.kpi:has(b[style*="--opp"]){background:var(--opp-soft);border-left-color:var(--opp)}
+.kpi b{display:block;font:800 24px "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums}.kpi span{font-size:11.5px;color:var(--mute)}
+.kpi .delta{font-size:11.5px;margin-left:4px}
+.up-bad{color:var(--issue)}.up-good{color:var(--good)}
+.spark{width:100%;height:46px}
+.live{font-size:12px}.live .r{display:flex;gap:8px;padding:2px 0;border-bottom:1px solid var(--line2)}.live .r span:first-child{width:38px;font-variant-numeric:tabular-nums}
+.live .r span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* sites home (one card per website, Ahrefs-style) */
+#sites{flex:1;overflow:auto;padding:20px 22px 28px;display:none;background:radial-gradient(1200px 260px at 0 0,var(--accent-soft),transparent 70%),var(--bg)}
+body.v-sites #sites{display:block}body.v-sites #main{display:none}
+#bSites.on{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.5)}
+.shead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.shead h2{font:800 24px "Plus Jakarta Sans",Inter,sans-serif;margin:0}.shead .sub{color:var(--mute)}
+.stotals{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.stotals .kpi{min-width:150px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:16px}
+.sgroup{margin-bottom:22px}.sgroup h3{font:700 15px "Plus Jakarta Sans",Inter,sans-serif;margin:0 0 10px;display:flex;align-items:baseline;gap:8px}
+.sgroup h3 span{font:500 12px Inter,sans-serif;color:var(--mute)}
+.site{display:flex;flex-direction:column;gap:12px}
+.site .top{display:flex;gap:12px;align-items:center}
+.site .av{width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font:800 18px "Plus Jakarta Sans",Inter,sans-serif;flex:0 0 40px;text-transform:uppercase}
+.site .nm{font:700 16px "Plus Jakarta Sans",Inter,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site .meta{font-size:12px;color:var(--mute)}
+.site .mid{display:flex;gap:14px;align-items:center}
+.ringsm .ring{width:92px;height:92px;flex:0 0 92px}
+.trend{flex:1;min-width:0}.trend svg{width:100%;height:70px;display:block}.trend .cap{font-size:11px;color:var(--mute);display:flex;justify-content:space-between}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.counts div{border-radius:10px;padding:7px 10px;font-size:11.5px;color:var(--mute)}
+.counts b{display:block;font:800 18px "Plus Jakarta Sans",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.counts .ci{background:var(--issue-soft)}.counts .ci b{color:var(--issue)}.counts .cw{background:var(--warn-soft)}.counts .cw b{color:var(--warn)}
+.counts .co{background:var(--opp-soft)}.counts .co b{color:var(--opp)}
+.site .tops{font-size:12px;border-top:1px solid var(--line2);padding-top:8px}.site .tops div{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.site .tops span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.badge{font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.badge.run{background:var(--good-soft);color:var(--good)}.badge.bad{background:var(--warn-soft);color:var(--warn)}
+.sprog{height:6px;border-radius:99px;background:var(--line2);overflow:hidden}.sprog i{display:block;height:100%;background:var(--grad)}
+.hist td,.hist th{padding:6px 8px}.hist tr.hday td{background:var(--panel2);font-weight:700;font-size:12px;color:var(--ink);padding:7px 8px}.hist td.acts{display:flex;gap:5px}
+.dnotes{font-size:12px;color:var(--mute);margin:-6px 0 12px}.dnotes summary{cursor:pointer;display:inline-block;padding:3px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line)}
+.dnotes summary:hover{color:var(--accent);border-color:var(--accent)}.dnotes p{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:7px 10px;margin:6px 0 0;color:var(--ink)}
+/* column chooser */
+#colsMenu{display:none;position:absolute;z-index:60;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow);padding:8px;max-height:60vh;overflow:auto;min-width:240px}
+#colsMenu label{display:flex;gap:7px;align-items:center;padding:3px 4px;border-radius:5px}#colsMenu label:hover{background:var(--hover)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(15,12,45,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:100}
+.modal.open{display:flex}
+.box{background:var(--panel);border-radius:16px;border-top:4px solid var(--accent);width:min(980px,96vw);max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.box header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.box header h3{margin:0;font:600 16px "Plus Jakarta Sans",Inter,sans-serif}.box .bd{padding:14px 16px;overflow:auto}.box footer{padding:10px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+.cfg{display:grid;grid-template-columns:170px 1fr;gap:0;min-height:420px}
+.cfg nav{border-right:1px solid var(--line);padding:6px}.cfg nav a{display:block;padding:6px 10px;border-radius:6px;cursor:pointer}
+.cfg nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:700}.cfg nav a:hover{color:var(--accent)}.cfg section{display:none;padding:4px 16px}.cfg section.on{display:block}
+.fld{display:flex;align-items:center;gap:8px;margin:7px 0}.fld label{min-width:230px}.fld input[type=number]{width:110px}
+.chk{display:flex;align-items:center;gap:7px;margin:6px 0}
+.hint{font-size:11.5px;color:var(--mute);margin:2px 0 8px}
+.rule{display:grid;grid-template-columns:1fr 110px 90px 90px 2fr 26px;gap:5px;margin:5px 0}
+.rule.ex{grid-template-columns:1fr 90px 90px 2fr 26px}
+.list .it{display:flex;align-items:center;gap:8px;padding:7px 8px;border-bottom:1px solid var(--line2)}
+.list .it .grow{flex:1;min-width:0}.list .it small{color:var(--mute)}
+#vizsvg{width:100%;height:70vh;background:var(--panel2);border:1px solid var(--line2);border-radius:8px}
+#vizsvg text{fill:var(--ink)}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+.serp{font-family:Arial,sans-serif;max-width:600px;padding:12px;border:1px solid var(--line2);border-radius:8px;background:#fff;color:#202124}
+.serp .u{color:#202124;font-size:14px}.serp .t{color:#1a0dab;font-size:20px;margin:4px 0;line-height:1.3}.serp .d{color:#4d5156;font-size:14px;line-height:1.58}
+pre{white-space:pre-wrap;word-break:break-word;font-size:12px;font-family:ui-monospace,Menlo,monospace;margin:0;padding:10px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:9px 14px;border-radius:8px;display:none;z-index:200}
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.preset{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:12px;cursor:pointer;background:var(--panel2);transition:transform .15s,box-shadow .15s}
+.preset:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}.preset b{display:block;margin-bottom:4px}.preset span{font-size:12px;color:var(--mute)}
+@media (max-width:900px){#right{display:none}#bar{flex-basis:70px}#pt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#crawlname{display:none}
+#sites{padding:16px}.site .mid{flex-wrap:wrap}.stotals .kpi{min-width:0;flex:1 1 40%}}
+</style>
+</head>
+<body>
+<div id="top">
+  <div class="logo" id="logo" title="All sites" style="cursor:pointer"><svg viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#lg)"/><circle cx="32" cy="32" r="10" fill="#fff"/></svg>SEO Spider<small>by Shoaib</small></div>
+  <button id="bSites" title="All your sites and their audits">Sites</button>
+  <button id="bPreset" title="Ready-made settings for common jobs">Presets</button>
+  <select id="mode"><option value="spider">Spider</option><option value="list">List</option></select>
+  <input id="url" type="text" placeholder="Enter URL to crawl, e.g. https://example.com" autocomplete="off">
+  <button class="pri" id="bStart">Start</button>
+  <button id="bPause" disabled>Pause</button>
+  <button id="bStop" disabled>Stop</button>
+  <button id="bResume" style="display:none" title="Continue an interrupted or stopped crawl">Resume crawl</button>
+  <button id="bCfg">Configuration</button>
+  <div class="menu" id="mCrawls"><button>Crawls ▾</button><div class="dd" id="ddCrawls"></div></div>
+  <div class="menu" id="mReports"><button>Reports ▾</button><div class="dd" id="ddReports"></div></div>
+  <div class="menu" id="mExport"><button>Export ▾</button><div class="dd">
+    <a data-x="tab-csv">Current tab &amp; filter (CSV)</a><a data-x="tab-xlsx">Current tab &amp; filter (Excel)</a>
+    <a data-x="all">All issues workbook (Excel)</a><a data-x="pdf">PDF audit report…</a><div class="sep"></div><a data-x="sitemap">Generate XML sitemap…</a></div></div>
+  <button id="bViz">Visualise</button>
+  <button id="bCompare">Compare</button>
+  <button id="bTheme" title="Light / dark">◐</button>
+</div>
+<div id="prog"><span id="state">Ready</span><div id="bar"><i></i></div><span id="pt">Enter a URL and press Start, or pick a Preset.</span><span style="flex:1"></span><span id="crawlname"></span></div>
+<div id="sites"></div>
+<div id="main">
+  <div id="left">
+    <div id="tabbar"><button class="tscroll" id="tL" title="Scroll tabs left">‹</button><div id="tabs"></div><button class="tscroll" id="tR" title="Scroll tabs right">›</button></div>
+    <div id="dash"></div>
+    <div id="tools">
+      <select id="filter"></select>
+      <input id="q" type="text" placeholder="Search this table…">
+      <span id="cnt" style="color:var(--mute)"></span>
+      <span style="flex:1"></span>
+      <button id="bCols" title="Show or hide columns">Columns</button>
+      <button id="bExp">Export</button>
+    </div>
+    <div id="colsMenu"></div>
+    <div id="issuebox"></div>
+    <div id="split">
+      <div id="tablewrap"><table id="grid"><thead></thead><tbody></tbody></table><div id="more"></div></div>
+      <div id="drag"></div>
+      <div id="lower"><div id="ltabs"></div><div id="lsub"></div><div id="lbody"><div class="empty">Select a URL to see its details.</div></div></div>
+    </div>
+  </div>
+  <div id="right">
+    <div id="rtabs"><button data-r="issues" class="on">Issues</button><button data-r="overview">Overview</button><button data-r="structure">Site Structure</button><button data-r="speed">Response Times</button></div>
+    <div id="rbody"></div>
+  </div>
+</div>
+
+<div class="modal" id="cfgModal"><div class="box">
+  <header><h3>Configuration</h3><button data-close>✕</button></header>
+  <div class="bd" style="padding:0"><div class="cfg">
+    <nav id="cfgnav"></nav>
+    <div id="cfgsec">
+      <section data-s="Spider">
+        <div class="hint">What to crawl and store. Defaults match Screaming Frog.</div>
+        <div class="chk"><input type="checkbox" data-k="crawl_images"> Check images</div>
+        <div class="chk"><input type="checkbox" data-k="crawl_css"> Check CSS</div>
+        <div class="chk"><input type="checkbox" data-k="crawl_js"> Check JavaScript files</div>
+        <div class="chk"><input type="checkbox" data-k="crawl_media"> Check video/audio</div>
+        <div class="chk"><input type="checkbox" data-k="crawl_iframes"> Crawl iframes</div>
+        <div class="chk"><input type="checkbox" data-k="crawl_external"> Check external links (status codes)</div>
+        <div class="chk"><input type="checkbox" data-k="crawl_external_resources"> Check images/CSS/JS on other domains (CDNs, YouTube thumbnails). Slow on big sites</div>
+        <div class="chk"><input type="checkbox" data-k="crawl_canonicals"> Crawl canonicals</div>
+        <div class="chk"><input type="checkbox" data-k="crawl_pagination"> Crawl pagination (rel next/prev)</div>
+        <div class="chk"><input type="checkbox" data-k="crawl_hreflang"> Crawl hreflang</div>
+        <div class="chk"><input type="checkbox" data-k="crawl_meta_refresh"> Follow meta refresh</div>
+        <div class="chk"><input type="checkbox" data-k="crawl_sitemaps"> Find &amp; crawl XML sitemaps (finds orphan pages)</div>
+        <div class="chk"><input type="checkbox" data-k="follow_nofollow"> Follow internal nofollow links</div>
+        <div class="chk"><input type="checkbox" data-k="crawl_subdomains"> Crawl all subdomains</div>
+        <div class="chk"><input type="checkbox" data-k="outside_start_folder"> Crawl outside of start folder</div>
+        <div class="chk"><input type="checkbox" data-k="structured_data"> Extract &amp; validate structured data</div>
+        <div class="chk"><input type="checkbox" data-k="near_duplicates"> Near-duplicate detection</div>
+        <div class="fld"><label>Near-duplicate threshold (%)</label><input type="number" data-k="near_dup_threshold" min="50" max="100"></div>
+      </section>
+      <section data-s="Limits">
+        <div class="fld"><label>Max URLs to crawl (pages; images/CSS/JS not counted)</label><input type="number" data-k="max_urls" min="1"></div>
+        <div class="hint">Crawls are stored on disk, so 100k+ URLs are fine. Rough time: 10 threads = 5 to 15 pages/second, depending on the site.</div>
+        <div class="fld"><label>Max crawl depth (0 = unlimited)</label><input type="number" data-k="max_depth" min="0"></div>
+        <div class="fld"><label>Max folder depth (0 = unlimited)</label><input type="number" data-k="max_folder_depth" min="0"></div>
+        <div class="chk"><input type="checkbox" data-k="skip_query_urls"> Skip URLs with query strings (?filter=, ?sort=). Big time saver on stores</div>
+        <div class="fld"><label>Max query string parameters (0 = unlimited)</label><input type="number" data-k="max_query_strings" min="0"></div>
+        <div class="fld"><label>Max URL length</label><input type="number" data-k="max_url_length"></div>
+        <div class="fld"><label>Max links per URL</label><input type="number" data-k="max_links_per_url"></div>
+        <div class="fld"><label>Max page size (MB)</label><input type="number" data-k="max_page_mb"></div>
+      </section>
+      <section data-s="Speed">
+        <div class="fld"><label>Threads</label><input type="number" data-k="threads" min="1" max="20"></div>
+        <div class="fld"><label>Max URLs per second (0 = no limit)</label><input type="number" data-k="max_urls_per_sec" min="0" step="0.5"></div>
+        <div class="fld"><label>Response timeout (seconds)</label><input type="number" data-k="timeout" min="3"></div>
+        <div class="fld"><label>Retries on 5xx</label><input type="number" data-k="retries_5xx" min="0" max="5"></div>
+        <div class="hint">Be polite on small sites: 2 to 5 threads, or a URL/s limit.</div>
+      </section>
+      <section data-s="User-Agent">
+        <div class="fld"><label>User-agent</label><select data-k="user_agent"></select></div>
+        <div class="fld"><label>Custom user-agent (overrides)</label><input type="text" data-k="custom_ua" style="flex:1"></div>
+        <div class="hint">Extra HTTP headers, one per line (e.g. Accept-Language: en-GB, Cookie: a=b)</div>
+        <textarea data-k="headers" placeholder="Header-Name: value"></textarea>
+        <div class="fld"><label>Basic auth (user:password)</label><input type="password" data-k="basic_auth"></div>
+      </section>
+      <section data-s="Robots.txt">
+        <div class="fld"><label>robots.txt</label><select data-k="robots"><option value="respect">Respect robots.txt</option>
+          <option value="ignore_report">Ignore robots.txt but report blocked URLs</option><option value="ignore">Ignore robots.txt</option></select></div>
+        <div class="hint">Rules follow RFC 9309 as Google applies it: the most specific user-agent group, longest match wins, Allow wins ties.</div>
+      </section>
+      <section data-s="Include/Exclude">
+        <div class="hint">Regex, one per line, matched against the full URL. Include: only crawl URLs matching any line.</div>
+        <b>Include</b><textarea data-k="include"></textarea>
+        <b>Exclude</b><textarea data-k="exclude" placeholder="e.g. \?sort=&#10;/cart"></textarea>
+      </section>
+      <section data-s="URL Rewriting">
+        <div class="hint">Query parameters to strip before crawling (one per line), e.g. sessionid, utm_source</div>
+        <textarea data-k="remove_params"></textarea>
+        <div class="chk"><input type="checkbox" data-k="lowercase"> Lowercase all discovered URLs</div>
+        <div class="chk"><input type="checkbox" data-k="crawl_fragments"> Crawl #fragment URLs as separate URLs</div>
+      </section>
+      <section data-s="Rendering">
+        <div class="fld"><label>Rendering</label><select data-k="rendering"><option value="auto">Auto (Smart on JavaScript sites, else HTML)</option><option value="smart">Smart (HTML for all, Chrome for pages missing H1 or text)</option><option value="text">HTML only (fast; JavaScript-built sites still get Chrome where the HTML has no H1)</option><option value="js">JavaScript (headless Chrome)</option></select></div>
+        <div class="hint">JavaScript mode also fills the JavaScript, Mobile and Accessibility tabs, takes screenshots and finds JS redirects and blocked resources. Slower.</div>
+        <div class="fld"><label>Wait after load (AJAX timeout, s)</label><input type="number" data-k="render_wait" min="0" max="30"></div>
+        <div class="fld"><label>Max pages to render (0 = all)</label><input type="number" data-k="render_limit" min="0"></div>
+        <div class="chk"><input type="checkbox" data-k="screenshots"> Save screenshots</div>
+        <div class="chk"><input type="checkbox" data-k="accessibility"> Accessibility audit (axe-core, WCAG 2.2 AA)</div>
+      </section>
+      <section data-s="PageSpeed">
+        <div class="hint">Google PageSpeed Insights API: Lighthouse lab scores plus real-user Chrome data. The API is free; create a key at console.cloud.google.com (APIs &amp; Services → PageSpeed Insights API → Credentials).</div>
+        <div class="fld"><label>API key</label><input type="password" data-k="psi_key" style="flex:1"></div>
+        <div class="fld"><label>Pages to test (by link score)</label><input type="number" data-k="psi_limit" min="1"></div>
+        <div class="fld"><label>Device</label><select data-k="psi_strategy"><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select></div>
+      </section>
+      <section data-s="Custom Search">
+        <div class="hint">Find pages that contain (or do not contain) text or a regex in the HTML source or the visible text.</div>
+        <div id="csRules"></div><button id="csAdd">+ Add search</button>
+      </section>
+      <section data-s="Custom Extraction">
+        <div class="hint">Scrape data with XPath, CSS selector or regex (e.g. price, SKU, author). Results appear in the Custom Extraction tab.</div>
+        <div id="ceRules"></div><button id="ceAdd">+ Add extractor</button>
+      </section>
+      <section data-s="Preferences">
+        <div class="hint">Thresholds used by the issue filters.</div>
+        <div class="fld"><label>Title min / max characters</label><input type="number" data-k="title_min"><input type="number" data-k="title_max"></div>
+        <div class="fld"><label>Title min / max pixels</label><input type="number" data-k="title_px_min"><input type="number" data-k="title_px_max"></div>
+        <div class="fld"><label>Description min / max characters</label><input type="number" data-k="desc_min"><input type="number" data-k="desc_max"></div>
+        <div class="fld"><label>Description min / max pixels</label><input type="number" data-k="desc_px_min"><input type="number" data-k="desc_px_max"></div>
+        <div class="fld"><label>H1 / H2 max characters</label><input type="number" data-k="h1_max"><input type="number" data-k="h2_max"></div>
+        <div class="fld"><label>URL max characters</label><input type="number" data-k="url_max"></div>
+        <div class="fld"><label>Alt text max characters</label><input type="number" data-k="alt_max"></div>
+        <div class="fld"><label>Large image (KB)</label><input type="number" data-k="image_kb"></div>
+        <div class="fld"><label>Low content (words)</label><input type="number" data-k="low_content_words"></div>
+        <div class="fld"><label>High crawl depth</label><input type="number" data-k="high_crawl_depth"></div>
+        <div class="fld"><label>High internal / external outlinks</label><input type="number" data-k="high_internal_outlinks"><input type="number" data-k="high_external_outlinks"></div>
+        <div class="hint">Note: thresholds apply to the next crawl.</div>
+      </section>
+    </div>
+  </div></div>
+  <footer><button id="cfgReset">Reset to defaults</button><span style="flex:1"></span><button class="pri" data-close>OK</button></footer>
+</div></div>
+
+<div class="modal" id="genModal"><div class="box"><header><h3 id="genTitle"></h3><button data-close>✕</button></header><div class="bd" id="genBody"></div><footer id="genFoot"></footer></div></div>
+<div class="toast" id="toast"></div>
+<script src="/ui/d3.min.js"></script>
+<script src="/ui/app.js"></script>
+</body>
+</html>
